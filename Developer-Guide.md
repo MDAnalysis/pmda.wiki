@@ -27,7 +27,11 @@ Discuss all issues related to a PR in the comments to the PR.
     1. `git tag <major>.<minor>.<patch>`    
     2. `python setup.py sdist bdist_wheel`
     3. `twine upload dist/*`
-    4. Update [`meta.yml`](https://github.com/MDAnalysis/pmda-feedstock/blob/master/recipe/meta.yaml) with `<major>.<minor>.<patch>` in https://github.com/MDAnalysis/pmda-feedstock, too, so that you don't forget (needed for conda release) 
+    4. Update [`meta.yml`](https://github.com/MDAnalysis/pmda-feedstock/blob/master/recipe/meta.yaml) 
+        * with `<major>.<minor>.<patch>` in https://github.com/MDAnalysis/pmda-feedstock, too, so that you don't forget (needed for conda release) 
+        * SHA256 of the tar.gz that will be uploaded to pypi: `shasum -a 256 dist/pmda-0.2.0.tar.gz`
+        * update any dependencies
+
  
 * Note: the tags need to be pushed to GitHub with `git push --tags`. (You can add text to the [releases on GitHub](https://github.com/MDAnalysis/pmda/releases).) 
 * Packages are published from the tagged (pip package, conda package, tar balls on GitHub, zenodo).
