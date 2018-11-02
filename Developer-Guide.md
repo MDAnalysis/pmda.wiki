@@ -24,15 +24,15 @@ Discuss all issues related to a PR in the comments to the PR.
 
 * We use [semantic versioning](https://semver.org) MAJOR.MINOR.PATCH (i.e., briefly, major revision changes whenever the API changes in backwards-incompatible manner, MINOR changes for new features, PATCH changes for fixes that correct functionality; as long as MAJOR == 0, we can break the API with increasing MINOR.)
 * Releases are cut from the master branch and tagged with *MAJOR.MINOR.PATCH* (note: the release tag *determines* the tag because we use [versioneer](https://github.com/warner/python-versioneer/blob/master/INSTALL.md#post-installation-usage), which obtains the release number from the git tag). We do from the master branch:
-    1. Update `meta.yml` with `<major>.<minor>.<patch>`, too, so that you don't forget (needed for conda release) (and commit!) — ONCE WE HAVE conda PACKAGES
-    2. `git tag <major>.<minor>.<patch>`    
+    1. `git tag <major>.<minor>.<patch>`    
     2. `python setup.py sdist bdist_wheel`
     3. `twine upload dist/*`
+    4. Update [`meta.yml`](https://github.com/MDAnalysis/pmda-feedstock/blob/master/recipe/meta.yaml) with `<major>.<minor>.<patch>` in https://github.com/MDAnalysis/pmda-feedstock, too, so that you don't forget (needed for conda release) 
  
 * Note: the tags need to be pushed to GitHub with `git push --tags`. (You can add text to the [releases on GitHub](https://github.com/MDAnalysis/pmda/releases).) 
 * Packages are published from the tagged (pip package, conda package, tar balls on GitHub, zenodo).
   * pip: see above with `twine`
   * source tarballs on GitHub: create a release from the tag (just add some text)
-  * conda: update `meta.yml` and follow instructions in [MAINTAINER.md](https://github.com/MDAnalysis/GridDataFormats/blob/master/MAINTAINER.md) — TODO
+  * conda: update `meta.yml` and and create a PR for the conda-forge repo.  (follow instructions in [MAINTAINER.md](https://github.com/MDAnalysis/GridDataFormats/blob/master/MAINTAINER.md))
   * zenodo tarballs and DOIs are automatically minted
 * Docs are managed on mdanalysis.org (only the latest develop) and ReadTheDocs (releases and latest) and automatically update.
