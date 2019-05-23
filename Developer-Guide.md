@@ -28,7 +28,7 @@ Discuss all issues related to a PR in the comments to the PR.
     2. `python setup.py sdist bdist_wheel`
     3. `twine upload dist/*`
     4. *conda-forge* package: Either wait for the bot to create a PR for you or do the PR manually:
-        1. Bot: look for an automatically generated [PR in conda-forge/pmda-feedstock](https://github.com/conda-forge/pmda-feedstock/pulls), review, merge.
+        1. Bot: after the package appeared on PyPi, look for an automatically generated [PR in conda-forge/pmda-feedstock](https://github.com/conda-forge/pmda-feedstock/pulls), review, merge.
         2. Manually:
            * Pull from upstream https://github.com/conda-forge/pmda-feedstock
              ```
@@ -38,7 +38,7 @@ Discuss all issues related to a PR in the comments to the PR.
            * Update [`meta.yml`](https://github.com/MDAnalysis/pmda-feedstock/blob/master/recipe/meta.yaml) 
              with `<major>.<minor>.<patch>` in https://github.com/MDAnalysis/pmda-feedstock, too, so that you don't forget (needed for conda release) 
            * SHA256 of the tar.gz that will be uploaded to pypi: `shasum -a 256 dist/pmda-0.2.0.tar.gz`
-            * reset build number to 0 if new release
+           * reset build number to 0 if new release
            * update any dependencies
            * create a PR against upstream https://github.com/conda-forge/pmda-feedstock
 
