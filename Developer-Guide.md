@@ -25,7 +25,8 @@ Discuss all issues related to a PR in the comments to the PR.
 * We use [semantic versioning](https://semver.org) MAJOR.MINOR.PATCH (i.e., briefly, major revision changes whenever the API changes in backwards-incompatible manner, MINOR changes for new features, PATCH changes for fixes that correct functionality; as long as MAJOR == 0, we can break the API with increasing MINOR.)
 * Releases are cut from the master branch and tagged with *MAJOR.MINOR.PATCH* (note: the release tag *determines* the tag because we use [versioneer](https://github.com/warner/python-versioneer/blob/master/INSTALL.md#post-installation-usage), which obtains the release number from the git tag). We do from the master branch:
     1. Finalize `CHANGELOG`
-    1. `git tag <major>.<minor>.<patch>`   
+    1. `git tag <major>.<minor>.<patch>`  
+    1. Check that PyPi will be ok: `twine check dist/pmda-0.3.0*` (needs [readme_renderer](https://pypi.org/project/readme_renderer/)). If not, fix.
     1. `git push && git push --tags` (do both because Travis CI will not run if there's only a tag push) 
     2. `python setup.py sdist bdist_wheel`
     3. `twine upload dist/*`
