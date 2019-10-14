@@ -52,4 +52,4 @@ Discuss all issues related to a PR in the comments to the PR.
   * source tarballs on GitHub: create a release from the tag (just add some text)
   * conda: update `meta.yml` and and create a PR for the conda-forge repo.  (follow instructions in [MAINTAINER.md](https://github.com/MDAnalysis/GridDataFormats/blob/master/MAINTAINER.md))
   * zenodo tarballs and DOIs are automatically minted
-* Docs are managed on mdanalysis.org (only the latest develop) and ReadTheDocs (releases and latest) and automatically update.
+* Docs are managed on [mdanalysis.org/pmda](https://www.mdanalysis.org/pmda/) (only the latest develop) and update automatically.
